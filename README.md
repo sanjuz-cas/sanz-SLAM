@@ -1,18 +1,4 @@
-# Photo-SLAM
-### [Homepage](https://huajianup.github.io/research/Photo-SLAM/) | [Paper](https://arxiv.org/abs/2311.16728)
-
-**Photo-SLAM: Real-time Simultaneous Localization and Photorealistic Mapping for Monocular, Stereo, and RGB-D Cameras** <br>
-[Huajian Huang](https://huajianup.github.io)<sup>1</sup>, [Longwei Li](https://github.com/liquorleaf)<sup>2</sup>, Hui Cheng<sup>2</sup>, and [Sai-Kit Yeung](https://saikit.org/)<sup>1</sup> <br>
-The Hong Kong University of Science and Technology<sup>1</sup>, Sun Yat-Sen University<sup>2</sup> <br>
-In Proceedings of Computer Vision and Pattern Recognition Conference (CVPR), 2024<br>
 ![image](https://huajianup.github.io/thumbnails/Photo-SLAM_v2.gif "photo-slam")
-
-
-## Prerequisites
-
-### (Optional) Using Docker
-
-[#2@XuYinzhe](https://github.com/HuajianUP/Photo-SLAM/issues/2#issuecomment-2089933703) provides a Docker example.
 
 ### Dependencies
 
@@ -127,28 +113,6 @@ sudo make install
 If you prefer installing OpenCV to a custom path by adding `-DCMAKE_INSTALL_PREFIX=/your_preferred_path` option to the `cmake` command, remember to help Photo-SLAM find OpenCV by adding additional cmake options. See `build.sh` for details. Otherwise, you can also add the following line to `CMakeLists.txt`, `ORB-SLAM3/CMakeLists.txt` and `ORB-SLAM3/Thirdparty/DBoW2/CMakeLists.txt`, just like what we did for LibTorch.
 ```
 set(OpenCV_DIR /your_preferred_path/lib/cmake/opencv4)
-```
-
-## Installation of Photo-SLAM
-```
-git clone https://github.com/HuajianUP/Photo-SLAM.git
-cd Photo-SLAM/
-chmod +x ./build.sh
-./build.sh
-```
-
-## Photo-SLAM Examples on Some Benchmark Datasets
-
-The benchmark datasets mentioned in our paper: [Replica (NICE-SLAM Version)](https://github.com/cvg/nice-slam), [TUM RGB-D](https://cvg.cit.tum.de/data/datasets/rgbd-dataset/download), [EuRoC](https://projects.asl.ethz.ch/datasets/doku.php?id=kmavvisualinertialdatasets).
-
-0. (optional) Download the dataset.
-```
-cd scripts
-chmod +x ./*.sh
-./download_replica.sh
-./download_tum.sh
-./download_euroc.sh
-```
 
 1. For testing, you could use the below commands to run the system after specifying the `PATH_TO_Replica` and `PATH_TO_SAVE_RESULTS`. We would disable the viewer by adding `no_viewer` during the evaluation.
 ```
@@ -161,8 +125,7 @@ chmod +x ./*.sh
     # no_viewer 
 ```
 
-2. We also provide scripts to conduct experiments on all benchmark datasets mentioned in our paper. We ran each sequence five times to lower the effect of the nondeterministic nature of the system. You need to change the dataset root lines in scripts/*.sh then run:
-```
+
 cd scripts
 chmod +x ./*.sh
 ./replica_mono.sh
@@ -226,27 +189,6 @@ cp ./Photo-SLAM-eval/TUM/fr1/camera.yaml PATH_TO_TUM_DATASET/rgbd_dataset_freibu
 cp ./Photo-SLAM-eval/TUM/fr2/camera.yaml PATH_TO_TUM_DATASET/rgbd_dataset_freiburg2_xyz
 ```
 
-### To get all metrics, you can run 
-```
-python ./Photo-SLAM-eval/onekey.py --dataset_center_path PATH_TO_ALL_DATASET --result_main_folder RESULTS_PATH
-```
-Finally, you are supposed to get two files including `RESULTS_PATH/log.txt` and `RESULTS_PATH/log.csv`.
-
-</details>
-
-
-## Photo-SLAM Examples with Real Cameras
-
-We provide an example with the Intel RealSense D455 at `examples/realsense_rgbd.cpp`. Please see `scripts/realsense_d455.sh` for running it.
 
 
 
-
-
-<h3>Citation</h3>
-			<pre class="citation-code"><code><span>@inproceedings</span>{hhuang2024photoslam,
-	title = {Photo-SLAM: Real-time Simultaneous Localization and Photorealistic Mapping for Monocular, Stereo, and RGB-D Cameras},
-	author = {Huang, Huajian and Li, Longwei and Cheng Hui and Yeung, Sai-Kit},
-	booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-	year = {2024}
-}</code></pre>
