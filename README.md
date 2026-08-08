@@ -138,10 +138,7 @@ chmod +x ./*.sh
 
 
 
-## Photo-SLAM Evaluation
-```
-git clone https://github.com/HuajianUP/Photo-SLAM-eval.git
-```
+
 <details>
 
 To use this toolkit, you have to ensure your results on each dataset are stored in the correct format. If you use our `./xxx.sh` scripts to conduct experiments, the results are stored in
